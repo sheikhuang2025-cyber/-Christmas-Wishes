@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 聖誕快樂 · 領受一份平安與祝福</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: 典雅襯線字體與圓潤內文字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pine: '#0f291e',
+            wine: '#2c1215',
+            champagne: '#f3d58d',
+            cream: '#fdf8f0',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 基礎背景與質感 */
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 20% 15%, rgba(243, 213, 141, 0.12) 0%, transparent 45%),
+                  radial-gradient(circle at 80% 85%, rgba(243, 213, 141, 0.08) 0%, transparent 50%),
+                  linear-gradient(155deg, #0f291e 0%, #16241d 42%, #2c1215 100%);
+      color: #fdf8f0;
+      font-family: 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 細膩的燭光環境光暈 */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(600px circle at 50% 35%, rgba(243, 213, 141, 0.09), transparent 65%),
+        radial-gradient(400px circle at 15% 75%, rgba(217, 119, 87, 0.07), transparent 60%);
+      animation: breatheGlow 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes breatheGlow {
+      0% { opacity: 0.7; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* 卡片磨砂玻璃質感與金邊 */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(25, 42, 34, 0.72), rgba(44, 18, 21, 0.68));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 213, 141, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(253, 248, 240, 0.15);
+    }
+
+    /* 入口封蠟信封微光浮動 */
+    .float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* 金色微光脈動 */
+    .pulse-gold {
+      animation: pulseGold 3s ease-in-out infinite;
+    }
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 20px rgba(243, 213, 141, 0.25), inset 0 0 12px rgba(243, 213, 141, 0.15); }
+      50% { box-shadow: 0 0 38px rgba(243, 213, 141, 0.5), inset 0 0 20px rgba(243, 213, 141, 0.3); }
+    }
+
+    /* 經文卡片切換動畫 */
+    .card-enter {
+      animation: cardReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes cardReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96) rotateX(8deg);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotateX(0deg);
+        filter: blur(0);
+      }
+    }
+
+    /* 音符跳動動畫 */
+    .music-bar {
+      display: inline-block;
+      width: 2.5px;
+      background-color: #f3d58d;
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+    .music-playing .bar-1 { animation: eq 0.9s ease-in-out infinite alternate; }
+    .music-playing .bar-2 { animation: eq 0.65s ease-in-out infinite alternate 0.2s; }
+    .music-playing .bar-3 { animation: eq 0.8s ease-in-out infinite alternate 0.4s; }
+    @keyframes eq {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    /* 點擊按鈕光澤 */
+    .btn-gold {
+      background: linear-gradient(135deg, #f3d58d 0%, #d4af5f 100%);
+      color: #16241d;
+      box-shadow: 0 6px 20px rgba(243, 213, 141, 0.25);
+      transition: all 0.25s ease;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px rgba(243, 213, 141, 0.38);
+    }
+    .btn-gold:active {
+      transform: scale(0.97);
+    }
+
+    /* 畫面切換平滑過渡 */
+    .screen-transition {
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    /* 防止 Canvas 阻擋點擊 */
+    #snowCanvas, #sparkleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #snowCanvas { z-index: 1; }
+    #sparkleCanvas { z-index: 30; }
+  </style>
+</head>
+<body class="flex flex-col min-h-[100dvh] relative selection:bg-champagne/30 selection:text-cream">
+
+  <!-- 背景環境燭光 -->
+  <div class="ambient-glow"></div>
+
+  <!-- 雪花與微光星塵 Canvas -->
+  <canvas id="snowCanvas"></canvas>
+  <!-- 點擊領受祝福時的星光粒子 Canvas -->
+  <canvas id="sparkleCanvas"></canvas>
+
+  <!-- 右上角音樂開關按鈕 -->
+  <button id="musicToggle" aria-label="切換音樂"
+    class="fixed top-4 right-4 z-40 flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/30 backdrop-blur-md border border-champagne/35 text-champagne text-xs sm:text-sm hover:bg-black/45 transition-all active:scale-95 hidden">
+    <div id="musicBars" class="flex items-end gap-[3px] h-[14px]">
+      <span class="music-bar bar-1 h-[6px]"></span>
+      <span class="music-bar bar-2 h-[12px]"></span>
+      <span class="music-bar bar-3 h-[8px]"></span>
+    </div>
+    <span id="musicLabel" class="tracking-wide font-medium">平安夜</span>
+  </button>
+
+  <!-- 複製成功提示 Toast -->
+  <div id="toast"
+    class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-champagne text-[#16241d] text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span>已複製祝福，快分享給親友吧！</span>
+  </div>
+
+  <!-- 主內容容器 -->
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-center w-full px-5 py-12">
+
+    <!-- 1. 開場畫面：封蠟信封入口 -->
+    <section id="introScreen" class="screen-transition flex flex-col items-center text-center max-w-md w-full">
+      <p class="text-champagne/80 tracking-[0.28em] text-xs sm:text-sm mb-3 font-light">MERRY CHRISTMAS · 2026</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-cream tracking-wider mb-3 leading-snug">
+        有一份溫暖的祝福<br />想送給你
+      </h1>
+      <p class="text-cream/70 text-sm sm:text-base font-light mb-10 leading-relaxed">
+        在這個充滿微光的聖誕季節，<br />放慢腳步，聽一段溫柔的旋律。
+      </p>
+
+      <!-- 互動式封蠟信封按鈕 -->
+      <button id="openGiftBtn" class="group relative float-slow focus:outline-none mb-8" aria-label="開啟 2026 聖誕祝福">
+        <!-- 外層微光暈 -->
+        <div class="absolute -inset-4 rounded-3xl bg-champagne/15 blur-xl group-hover:bg-champagne/25 transition-all duration-500"></div>
+        
+        <!-- 信封主體 -->
+        <div class="relative w-64 h-44 sm:w-72 sm:h-48 rounded-2xl glass-card flex items-center justify-center overflow-hidden pulse-gold transition-transform duration-300 group-hover:scale-[1.03] group-active:scale-[0.98]">
+          <!-- 信封對角線紋理 -->
+          <svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 300 200" preserveAspectRatio="none">
+            <path d="M0,0 L150,115 L300,0" fill="none" stroke="#f3d58d" stroke-width="1.2" />
+            <path d="M0,200 L110,95" fill="none" stroke="#f3d58d" stroke-width="0.8" opacity="0.6" />
+            <path d="M300,200 L190,95" fill="none" stroke="#f3d58d" stroke-width="0.8" opacity="0.6" />
+          </svg>
+
+          <!-- 角落星點裝飾 -->
+          <svg class="absolute top-3 left-3 w-4 h-4 text-champagne/60" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" />
+          </svg>
+          <svg class="absolute bottom-3 right-3 w-3.5 h-3.5 text-champagne/50" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" />
+          </svg>
+
+          <!-- 中央金色封蠟章 -->
+          <div class="relative z-10 w-16 h-16 rounded-full bg-gradient-to-br from-[#9e2a2b] via-[#7a1e1f] to-[#4f1112] border-2 border-champagne/80 shadow-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+            <svg class="w-8 h-8 text-champagne drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1.5l2.4 6.6L21 10.5l-6.6 2.4L12 19.5l-2.4-6.6L3 10.5l6.6-2.4L12 1.5z" />
+            </svg>
+          </div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 text-champagne text-sm tracking-widest animate-pulse">
+        <span>輕觸開啟 2026 聖誕祝福</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </div>
+      <p class="text-cream/40 text-xs mt-3">（開啟後將播放溫柔的《平安夜》音樂盒旋律）</p>
+    </section>
+
+    <!-- 2. 主互動區：領受經文祝福 -->
+    <section id="mainScreen" class="screen-transition hidden opacity-0 flex flex-col items-center w-full max-w-lg">
+      <!-- 頂部問候標題 -->
+      <div class="text-center mb-6 sm:mb-8">
+        <div class="inline-flex items-center gap-2 mb-2">
+          <span class="w-6 h-[1px] bg-champagne/50"></span>
+          <span class="text-champagne text-xs tracking-[0.25em] uppercase">Christmas Blessing</span>
+          <span class="w-6 h-[1px] bg-champagne/50"></span>
+        </div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-cream tracking-wider">
+          願平安與你同在
+        </h2>
+      </div>
+
+      <!-- 尚未抽卡時的引導金色聖誕球 -->
+      <div id="orbPrompt" class="flex flex-col items-center my-4">
+        <button id="drawInitialBtn" class="group relative focus:outline-none mb-6" aria-label="領受第一份經文祝福">
+          <div class="absolute -inset-6 rounded-full bg-champagne/15 blur-2xl group-hover:bg-champagne/25 transition-all duration-500"></div>
+          <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full flex flex-col items-center justify-center border border-champagne/50 pulse-gold transition-transform duration-300 group-hover:scale-105 group-active:scale-95"
+               style="background: radial-gradient(circle at 32% 28%, rgba(253,248,240,0.32), rgba(243,213,141,0.18) 38%, rgba(15,41,30,0.75) 85%);">
+            <!-- 頂部吊環 -->
+            <div class="absolute -top-3 w-8 h-4 rounded-t-md border border-champagne/70 bg-[#2c1215]"></div>
+            <svg class="w-10 h-10 text-champagne mb-2 group-hover:rotate-12 transition-transform duration-500" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4L3.5 10.5l6.4-2.1L12 2z" />
+            </svg>
+            <span class="font-serif text-cream text-base sm:text-lg tracking-widest">點我領受</span>
+            <span class="text-champagne/80 text-xs mt-1 tracking-wider">專屬祝福</span>
+          </div>
+        </button>
+        <p class="text-cream/75 text-sm sm:text-base font-light tracking-wide text-center">
+          動動手指，領受一段專屬經文祝福
+        </p>
+      </div>
+
+      <!-- 經文祝福卡片展示區 -->
+      <div id="cardContainer" class="hidden w-full perspective-[1200px]">
+        <div id="blessingCard" class="glass-card rounded-3xl p-7 sm:p-9 relative overflow-hidden cursor-pointer select-none transition-transform active:scale-[0.99]" title="點擊再換一張祝福">
+          <!-- 角落復古金線裝飾 -->
+          <div class="absolute top-3.5 left-3.5 w-6 h-6 border-t border-l border-champagne/40 rounded-tl-lg"></div>
+          <div class="absolute top-3.5 right-3.5 w-6 h-6 border-t border-r border-champagne/40 rounded-tr-lg"></div>
+          <div class="absolute bottom-3.5 left-3.5 w-6 h-6 border-b border-l border-champagne/40 rounded-bl-lg"></div>
+          <div class="absolute bottom-3.5 right-3.5 w-6 h-6 border-b border-r border-champagne/40 rounded-br-lg"></div>
+
+          <!-- 卡片序號與星徽 -->
+          <div class="flex items-center justify-between mb-6">
+            <span id="cardIndex" class="text-champagne/70 text-xs tracking-[0.2em] font-light">01 / 14</span>
+            <svg class="w-5 h-5 text-champagne/80" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" />
+            </svg>
+          </div>
+
+          <!-- 聖經經文 -->
+          <blockquote id="verseText" class="font-serif text-xl sm:text-2xl text-cream leading-relaxed sm:leading-[1.8] tracking-wide mb-4 text-center">
+          </blockquote>
+
+          <!-- 出處 -->
+          <p id="verseRef" class="text-champagne text-sm sm:text-base font-serif tracking-widest text-center mb-6">
+          </p>
+
+          <!-- 分隔微光線 -->
+          <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-champagne/50 to-transparent mx-auto mb-5"></div>
+
+          <!-- 現代生活祝福短語 -->
+          <p id="blessingNote" class="text-cream/85 text-sm sm:text-base font-light leading-relaxed text-center">
+          </p>
+        </div>
+
+        <!-- 操作按鈕群 -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
+          <button id="drawAgainBtn" class="btn-gold w-full sm:w-auto px-7 py-3.5 rounded-full font-medium text-sm sm:text-base tracking-wider flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>再領受一份祝福</span>
+          </button>
+
+          <button id="copyBtn" class="w-full sm:w-auto px-6 py-3.5 rounded-full border border-champagne/40 bg-black/25 hover:bg-black/40 text-cream/90 text-sm sm:text-base tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95">
+            <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>複製這段祝福</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部溫暖落款 -->
+  <footer class="relative z-10 text-center pb-6 px-4">
+    <p class="text-cream/45 text-xs tracking-[0.2em] font-light">
+      祝 聖誕快樂，平安喜樂 · 2026
+    </p>
+  </footer>
+
+  <script>
+    /* =====================================================================
+     * 1. 聖經經文與溫暖生活祝福語資料庫（14 則，和合本繁體中文）
+     * ===================================================================== */
+    const BLESSINGS = [
+      {
+        verse: "「因有一嬰孩為我們而生，有一子賜給我們，政權必擔在他的肩頭上。他名稱為奇妙、策士、全能的神、永在的父、和平的君。」",
+        ref: "以賽亞書 9:6",
+        note: "願這位和平的君，在每個忙碌或安靜的日子裡，溫柔地擁抱你的心。"
+      },
+      {
+        verse: "「在至高之處榮耀歸與神！在地上平安歸與他所喜悅的人！」",
+        ref: "路加福音 2:14",
+        note: "願天上來的平安，深深安放在你的家、你的工作與你所愛的人當中。"
+      },
+      {
+        verse: "「耶和華是我的牧者，我必不致缺乏。他使我躺臥在青草地上，領我在可安歇的水邊。他使我的靈魂甦醒。」",
+        ref: "詩篇 23:1-3",
+        note: "新的一年，願你在疲憊時能找到安歇的角落，重新得力、重新出發。"
+      },
+      {
+        verse: "「應當一無掛慮，只要凡事藉著禱告、祈求和感謝，將你們所要的告訴神。神所賜出人意外的平安，必在基督耶穌裡保守你們的心懷意念。」",
+        ref: "腓立比書 4:6-7",
+        note: "把放不下的擔憂輕輕交託，願超越想像的平靜時刻守護著你。"
+      },
+      {
+        verse: "「我知道我向你們所懷的意念是賜平安的意念，不是降災禍的意念，要叫你們末後有指望。」",
+        ref: "耶利米書 29:11",
+        note: "你走過的每一步都不會白費，前方正有美好的盼望為你悄悄預備。"
+      },
+      {
+        verse: "「但願使人有盼望的神，因信將諸般的喜樂、平安充滿你們的心，使你們藉著聖靈的能力大有盼望。」",
+        ref: "羅馬書 15:13",
+        note: "願你的 2027 年，常常被不期而遇的小喜樂與深沉的盼望溫柔填滿。"
+      },
+      {
+        verse: "「凡勞苦擔重擔的人可以到我這裡來，我就使你們得安息。」",
+        ref: "馬太福音 11:28",
+        note: "這一年辛苦了。在聖誕夜裡允許自己好好休息，你被深深地愛著。"
+      },
+      {
+        verse: "「我留下平安給你們；我將我的平安賜給你們。我所賜的，不像世人所賜的。你們心裡不要憂愁，也不要膽怯。」",
+        ref: "約翰福音 14:27",
+        note: "無論外面的世界多麼喧囂，願你的心裡總有一盞安穩不滅的微光。"
+      },
+      {
+        verse: "「我要向山舉目；我的幫助從何而來？我的幫助從造天地的耶和華而來。」",
+        ref: "詩篇 121:1-2",
+        note: "當眼前的路看似陡峭時，抬頭看看吧，你從來不是獨自一人在走。"
+      },
+      {
+        verse: "「你要保守你心，勝過保守一切，因為一生的果效是由心發出。」",
+        ref: "箴言 4:23",
+        note: "願你溫柔地照顧自己的心，把最珍貴的空間留給愛、光與善良。"
+      },
+      {
+        verse: "「聖靈所結的果子，就是仁愛、喜樂、和平、忍耐、恩慈、良善、信實、溫柔、節制。」",
+        ref: "加拉太書 5:22-23",
+        note: "願你的生命像一棵被滋潤的樹，在對的季節裡結出甘甜溫暖的果實。"
+      },
+      {
+        verse: "「你的話是我腳前的燈，是我路上的光。」",
+        ref: "詩篇 119:105",
+        note: "不需要一次看清整段旅程，只要有一束溫柔的光，照亮你的下一步就夠了。"
+      },
+      {
+        verse: "「愛是恆久忍耐，又有恩慈；愛是不嫉妒；愛是不自誇，不張狂……凡事包容，凡事相信，凡事盼望，凡事忍耐。」",
+        ref: "哥林多前書 13:4,7",
+        note: "願你在新的一年裡，既能勇敢去愛，也能自在安心地被身邊的人疼愛。"
+      },
+      {
+        verse: "「喜樂的心乃是良藥；憂傷的靈使骨枯乾。」",
+        ref: "箴言 17:22",
+        note: "願微笑常掛在你的臉上，願身體健康、心靈輕盈，每天都有值得感謝的事。"
+      }
+    ];
+
+    /* 洗牌佇列：確保親友連續抽取不會重複，抽完一輪後再重新洗牌 */
+    let shuffledIndices = [];
+    let currentBlessing = null;
+    let shownCount = 0;
+
+    function refillQueue() {
+      shuffledIndices = Array.from({ length: BLESSINGS.length }, (_, i) => i);
+      for (let i = shuffledIndices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffledIndices[i], shuffledIndices[j]] = [shuffledIndices[j], shuffledIndices[i]];
+      }
+    }
+    refillQueue();
+
+    /* =====================================================================
+     * 2. Web Audio API：溫柔的《平安夜》音樂盒 + 電鋼琴伴奏合成器
+     * ===================================================================== */
+    class ChristmasMusicBox {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.isMuted = false;
+        this.masterGain = null;
+        this.reverbNode = null;
+        this.loopTimer = null;
+        this.stepIndex = 0;
+
+        // 《平安夜》(Silent Night) 3/4 拍旋律與柔和和弦（以 C 大調編寫，音色清澈溫暖）
+        // 每拍長度（秒）
+        this.beat = 0.52;
+        this.score = [
+          // 1. Silent night, holy night (G4. A4 G4 E4.)
+          { n: ['G4'], c: ['C3', 'G3', 'E4'], d: 1.5 },
+          { n: ['A4'], c: [], d: 0.5 },
+          { n: ['G4'], c: [], d: 1.0 },
+          { n: ['E4'], c: ['C3', 'G3'], d: 3.0 },
+
+          // 2. All is calm, all is bright
+          { n: ['G4'], c: ['C3', 'G3', 'E4'], d: 1.5 },
+          { n: ['A4'], c: [], d: 0.5 },
+          { n: ['G4'], c: [], d: 1.0 },
+          { n: ['E4'], c: ['C3', 'G3'], d: 3.0 },
+
+          // 3. Round yon virgin mother and child (D5 D5 B4.)
+          { n: ['D5'], c: ['G3', 'B3', 'F4'], d: 2.0 },
+          { n: ['D5'], c: [], d: 1.0 },
+          { n: ['B4'], c: ['G3', 'D4'], d: 3.0 },
+
+          // 4. Holy infant so tender and mild (C5 C5 G4.)
+          { n: ['C5'], c: ['C3', 'G3', 'E4'], d: 2.0 },
+          { n: ['C5'], c: [], d: 1.0 },
+          { n: ['G4'], c: ['C3', 'E3'], d: 3.0 },
+
+          // 5. Sleep in heavenly peace (A4 A4 C5. B4 A4)
+          { n: ['A4'], c: ['F3', 'C4'], d: 2.0 },
+          { n: ['A4'], c: [], d: 1.0 },
+          { n: ['C5'], c: ['F3', 'A3'], d: 1.5 },
+          { n: ['B4'], c: [], d: 0.5 },
+          { n: ['A4'], c: [], d: 1.0 },
+
+          // 6. (G4. A4 G4 E4.)
+          { n: ['G4'], c: ['C3', 'G3', 'E4'], d: 1.5 },
+          { n: ['A4'], c: [], d: 0.5 },
+          { n: ['G4'], c: [], d: 1.0 },
+          { n: ['E4'], c: ['C3', 'G3'], d: 3.0 },
+
+          // 7. Sleep in heavenly peace (A4 A4 C5. B4 A4)
+          { n: ['A4'], c: ['F3', 'C4'], d: 2.0 },
+          { n: ['A4'], c: [], d: 1.0 },
+          { n: ['C5'], c: ['F3', 'A3'], d: 1.5 },
+          { n: ['B4'], c: [], d: 0.5 },
+          { n: ['A4'], c: [], d: 1.0 },
+
+          // 8. (G4. A4 G4 E4.)
+          { n: ['G4'], c: ['C3', 'G3', 'E4'], d: 1.5 },
+          { n: ['A4'], c: [], d: 0.5 },
+          { n: ['G4'], c: [], d: 1.0 },
+          { n: ['E4'], c: ['C3', 'G3'], d: 3.0 },
+
+          // 9. Sleep in heavenly peace (D5 D5 F5. D5 B4 C5. E5.)
+          { n: ['D5'], c: ['G3', 'B3', 'F4'], d: 2.0 },
+          { n: ['D5'], c: [], d: 1.0 },
+          { n: ['F5'], c: ['G3', 'B3'], d: 1.5 },
+          { n: ['D5'], c: [], d: 0.5 },
+          { n: ['B4'], c: [], d: 1.0 },
+          { n: ['C5'], c: ['C3', 'G3', 'E4'], d: 3.0 },
+          { n: ['E5'], c: ['C3', 'G3'], d: 3.0 },
+
+          // 10. Ending (C5 G4 E4 G4. F4 D4 C4.)
+          { n: ['C5'], c: ['C3', 'G3'], d: 1.0 },
+          { n: ['G4'], c: [], d: 1.0 },
+          { n: ['E4'], c: [], d: 1.0 },
+          { n: ['G4'], c: ['G3', 'B3', 'D4'], d: 1.5 },
+          { n: ['F4'], c: [], d: 0.5 },
+          { n: ['D4'], c: [], d: 1.0 },
+          { n: ['C4'], c: ['C3', 'E3', 'G3'], d: 4.5 },
+        ];
+      }
+
+      noteToFreq(note) {
+        const map = {
+          'C3': 130.81, 'E3': 164.81, 'F3': 174.61, 'G3': 196.00, 'A3': 220.00, 'B3': 246.94,
+          'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F4': 349.23, 'G4': 392.00, 'A4': 440.00, 'B4': 493.88,
+          'C5': 523.25, 'D5': 587.33, 'E5': 659.25, 'F5': 698.46, 'G5': 783.99
+        };
+        return map[note] || 440;
+      }
+
+      init() {
+        if (this.ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AudioCtx();
+
+        // 主音量控制
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = 0.42;
+
+        // 建立溫暖的簡易空間殘響 (Convolver)
+        const rate = this.ctx.sampleRate;
+        const length = rate * 2.4;
+        const impulse = this.ctx.createBuffer(2, length, rate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = impulse.getChannelData(ch);
+          for (let i = 0; i < length; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2.8);
+          }
+        }
+        this.reverbNode = this.ctx.createConvolver();
+        this.reverbNode.buffer = impulse;
+
+        const reverbGain = this.ctx.createGain();
+        reverbGain.gain.value = 0.35;
+
+        this.masterGain.connect(this.ctx.destination);
+        this.masterGain.connect(this.reverbNode);
+        this.reverbNode.connect(reverbGain);
+        reverbGain.connect(this.ctx.destination);
+      }
+
+      // 演奏單顆音樂盒音符
+      playBell(freq, duration, volume = 0.22) {
+        const now = this.ctx.currentTime;
+        // 基音 (正弦波，溫暖清澈)
+        const osc1 = this.ctx.createOscillator();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        // 泛音 (高八度三角波，營造音樂盒晶瑩感)
+        const osc2 = this.ctx.createOscillator();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        const gain1 = this.ctx.createGain();
+        const gain2 = this.ctx.createGain();
+
+        gain1.gain.setValueAtTime(0.0001, now);
+        gain1.gain.linearRampToValueAtTime(volume, now + 0.018);
+        gain1.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(duration * 1.6, 1.4));
+
+        gain2.gain.setValueAtTime(0.0001, now);
+        gain2.gain.linearRampToValueAtTime(volume * 0.18, now + 0.01);
+        gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+
+        osc1.connect(gain1);
+        osc2.connect(gain2);
+        gain1.connect(this.masterGain);
+        gain2.connect(this.masterGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + Math.max(duration * 1.7, 1.6));
+        osc2.stop(now + 0.8);
+      }
+
+      // 演奏柔和電鋼琴和弦
+      playPad(freq, duration, volume = 0.06) {
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.18);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.8);
+
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+
+        osc.start(now);
+        osc.stop(now + duration * 2.0);
+      }
+
+      scheduleNext() {
+        if (!this.isPlaying) return;
+        const step = this.score[this.stepIndex];
+        const durSec = step.d * this.beat;
+
+        if (!this.isMuted) {
+          step.n.forEach(note => this.playBell(this.noteToFreq(note), durSec, 0.22));
+          step.c.forEach((note, idx) => {
+            setTimeout(() => {
+              if (this.isPlaying && !this.isMuted) {
+                this.playPad(this.noteToFreq(note), durSec + 1.2, 0.055);
+              }
+            }, idx * 45);
+          });
+        }
+
+        this.stepIndex = (this.stepIndex + 1) % this.score.length;
+        this.loopTimer = setTimeout(() => this.scheduleNext(), durSec * 1000);
+      }
+
+      start() {
+        this.init();
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+        this.isMuted = false;
+        this.scheduleNext();
+      }
+
+      toggleMute() {
+        if (!this.isPlaying) {
+          this.start();
+          return false;
+        }
+        this.isMuted = !this.isMuted;
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(this.isMuted ? 0 : 0.42, this.ctx.currentTime, 0.1);
+        }
+        return this.isMuted;
+      }
+    }
+
+    const musicBox = new ChristmasMusicBox();
+
+    /* =====================================================================
+     * 3. Canvas 動態背景：細緻飄落的雪花與微光星塵
+     * ===================================================================== */
+    const snowCanvas = document.getElementById('snowCanvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    let snowflakes = [];
+
+    function resizeCanvas(canvas) {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas(snowCanvas);
+
+    function initSnow() {
+      const count = Math.min(Math.floor(window.innerWidth / 12), 75);
+      snowflakes = Array.from({ length: count }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.2 + 0.6,
+        speedY: Math.random() * 0.65 + 0.25,
+        speedX: Math.random() * 0.4 - 0.2,
+        opacity: Math.random() * 0.65 + 0.25,
+        isGold: Math.random() < 0.28, // 28% 為金色微光星塵
+        twinklePhase: Math.random() * Math.PI * 2,
+      }));
+    }
+    initSnow();
+
+    function drawSnow() {
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      for (const f of snowflakes) {
+        f.y += f.speedY;
+        f.x += f.speedX + Math.sin(f.y * 0.01) * 0.18;
+        f.twinklePhase += 0.025;
+
+        if (f.y > snowCanvas.height + 5) {
+          f.y = -5;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        if (f.x > snowCanvas.width + 5) f.x = -5;
+        if (f.x < -5) f.x = snowCanvas.width + 5;
+
+        const alpha = f.opacity * (0.7 + 0.3 * Math.sin(f.twinklePhase));
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        if (f.isGold) {
+          snowCtx.fillStyle = `rgba(243, 213, 141, ${alpha})`;
+          snowCtx.shadowColor = 'rgba(243, 213, 141, 0.8)';
+          snowCtx.shadowBlur = 6;
+        } else {
+          snowCtx.fillStyle = `rgba(253, 248, 240, ${alpha})`;
+          snowCtx.shadowBlur = 0;
+        }
+        snowCtx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    /* =====================================================================
+     * 4. Canvas 互動特效：點擊領受祝福時的星光粒子散開
+     * ===================================================================== */
+    const sparkleCanvas = document.getElementById('sparkleCanvas');
+    const sparkleCtx = sparkleCanvas.getContext('2d');
+    let sparkles = [];
+    resizeCanvas(sparkleCanvas);
+
+    function spawnSparkles(x, y, count = 26) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = Math.random() * 3.8 + 1.4;
+        sparkles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.5,
+          r: Math.random() * 2.8 + 1.2,
+          life: 1,
+          decay: Math.random() * 0.02 + 0.015,
+          color: Math.random() > 0.35 ? '243, 213, 141' : '253, 248, 240'
+        });
+      }
+    }
+
+    function drawSparkles() {
+      sparkleCtx.clearRect(0, 0, sparkleCanvas.width, sparkleCanvas.height);
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const s = sparkles[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.03; // 微微重力
+        s.vx *= 0.98;
+        s.life -= s.decay;
+
+        if (s.life <= 0) {
+          sparkles.splice(i, 1);
+          continue;
+        }
+
+        sparkleCtx.beginPath();
+        sparkleCtx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
+        sparkleCtx.fillStyle = `rgba(${s.color}, ${s.life})`;
+        sparkleCtx.shadowColor = `rgba(243, 213, 141, ${s.life})`;
+        sparkleCtx.shadowBlur = 8;
+        sparkleCtx.fill();
+      }
+      requestAnimationFrame(drawSparkles);
+    }
+    drawSparkles();
+
+    window.addEventListener('resize', () => {
+      resizeCanvas(snowCanvas);
+      resizeCanvas(sparkleCanvas);
+      initSnow();
+    });
+
+    /* =====================================================================
+     * 5. 畫面互動與祝福抽取邏輯
+     * ===================================================================== */
+    const introScreen = document.getElementById('introScreen');
+    const mainScreen = document.getElementById('mainScreen');
+    const openGiftBtn = document.getElementById('openGiftBtn');
+    const musicToggle = document.getElementById('musicToggle');
+    const musicBars = document.getElementById('musicBars');
+    const musicLabel = document.getElementById('musicLabel');
+
+    const orbPrompt = document.getElementById('orbPrompt');
+    const drawInitialBtn = document.getElementById('drawInitialBtn');
+    const cardContainer = document.getElementById('cardContainer');
+    const blessingCard = document.getElementById('blessingCard');
+    const drawAgainBtn = document.getElementById('drawAgainBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const toast = document.getElementById('toast');
+
+    const cardIndexEl = document.getElementById('cardIndex');
+    const verseTextEl = document.getElementById('verseText');
+    const verseRefEl = document.getElementById('verseRef');
+    const blessingNoteEl = document.getElementById('blessingNote');
+
+    // 開啟封蠟信封 -> 啟動音樂與切換畫面
+    openGiftBtn.addEventListener('click', (e) => {
+      const rect = openGiftBtn.getBoundingClientRect();
+      spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 34);
+
+      musicBox.start();
+      musicToggle.classList.remove('hidden');
+      musicBars.classList.add('music-playing');
+
+      introScreen.classList.add('opacity-0', 'scale-95');
+      setTimeout(() => {
+        introScreen.classList.add('hidden');
+        mainScreen.classList.remove('hidden');
+        // 強制重繪後淡入
+        void mainScreen.offsetWidth;
+        mainScreen.classList.remove('opacity-0');
+      }, 650);
+    });
+
+    // 右上角音樂開關
+    musicToggle.addEventListener('click', () => {
+      const isMuted = musicBox.toggleMute();
+      if (isMuted) {
+        musicBars.classList.remove('music-playing');
+        musicLabel.textContent = '已靜音';
+      } else {
+        musicBars.classList.add('music-playing');
+        musicLabel.textContent = '平安夜';
+      }
+    });
+
+    // 抽取並展示一則不重複的經文祝福
+    function showNextBlessing(originEl) {
+      if (originEl) {
+        const rect = originEl.getBoundingClientRect();
+        spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+      } else {
+        spawnSparkles(window.innerWidth / 2, window.innerHeight / 2, 28);
+      }
+
+      if (shuffledIndices.length === 0) {
+        refillQueue();
+      }
+      const nextIdx = shuffledIndices.pop();
+      currentBlessing = BLESSINGS[nextIdx];
+      shownCount = (shownCount % BLESSINGS.length) + 1;
+
+      orbPrompt.classList.add('hidden');
+      cardContainer.classList.remove('hidden');
+
+      // 重新觸發卡片淡入與翻轉動畫
+      blessingCard.classList.remove('card-enter');
+      void blessingCard.offsetWidth;
+
+      cardIndexEl.textContent = `${String(shownCount).padStart(2, '0')} / ${String(BLESSINGS.length).padStart(2, '0')}`;
+      verseTextEl.textContent = currentBlessing.verse;
+      verseRefEl.textContent = `— ${currentBlessing.ref} —`;
+      blessingNoteEl.textContent = currentBlessing.note;
+
+      blessingCard.classList.add('card-enter');
+    }
+
+    drawInitialBtn.addEventListener('click', () => showNextBlessing(drawInitialBtn));
+    drawAgainBtn.addEventListener('click', () => showNextBlessing(drawAgainBtn));
+    blessingCard.addEventListener('click', () => showNextBlessing(blessingCard));
+
+    // 一鍵複製祝福內容（相容 iframe 與行動裝置）
+    copyBtn.addEventListener('click', () => {
+      if (!currentBlessing) return;
+      const text = `✨ 2026 聖誕祝福 ✨\n\n${currentBlessing.verse}\n— ${currentBlessing.ref}\n\n${currentBlessing.note}\n\n祝 聖誕快樂，平安喜樂！`;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        toast.classList.remove('opacity-0', 'pointer-events-none');
+        toast.classList.add('opacity-100', '-translate-y-1');
+        setTimeout(() => {
+          toast.classList.remove('opacity-100', '-translate-y-1');
+          toast.classList.add('opacity-0', 'pointer-events-none');
+        }, 2200);
+      } catch (err) {
+        console.error('複製失敗', err);
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    });
+  </script>
+</body>
+</html>
